@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube Subscription Search</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>YouTube Subscription Search</h1>
+      <p class="muted">
+        Runs only when you click Search. No background polling, no notifications.
+      </p>
+
+      <label class="label" for="clientId">Google OAuth Client ID</label>
+      <input id="clientId" class="input" type="text" placeholder="Paste OAuth client ID" />
+      <p id="redirectUriHint" class="small muted"></p>
+
+      <label class="label" for="includeKeywords">Title includes keywords</label>
+      <input id="includeKeywords" class="input" type="text" placeholder="ai, tutorial, agents" />
+
+      <label class="label" for="excludeKeywords">Title excludes keywords</label>
+      <input id="excludeKeywords" class="input" type="text" placeholder="shorts, livestream" />
+
+      <label class="label" for="includeChannels">Include channels</label>
+      <input id="includeChannels" class="input" type="text" placeholder="channel a, channel b" />
+
+      <label class="label" for="excludeChannels">Exclude channels</label>
+      <input id="excludeChannels" class="input" type="text" placeholder="channel x, channel y" />
+
+      <div class="row">
+        <div>
+          <label class="label" for="windowPreset">Fast search window</label>
+          <select id="windowPreset" class="input">
+            <option value="7">Last 1 week</option>
+            <option value="30" selected>Last 1 month</option>
+            <option value="365">Last 1 year</option>
+            <option value="custom">Custom days</option>
+          </select>
+        </div>
+        <div>
+          <label class="label" for="customDays">Custom days</label>
+          <input id="customDays" class="input" type="number" min="1" placeholder="e.g. 14" disabled />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label class="label" for="minDuration">Min duration (minutes)</label>
+          <input id="minDuration" class="input" type="number" min="0" step="1" />
+        </div>
+        <div>
+          <label class="label" for="maxDuration">Max duration (minutes)</label>
+          <input id="maxDuration" class="input" type="number" min="0" step="1" />
+        </div>
+      </div>
+
+      <label class="label" for="sortBy">Sort by</label>
+      <select id="sortBy" class="input">
+        <option value="relevance" selected>Relevance</option>
+        <option value="newest">Newest first</option>
+        <option value="channel">Channel</option>
+      </select>
+
+      <div class="btn-row">
+        <button id="searchBtn" class="btn primary">Search</button>
+        <button id="openResultsBtn" class="btn" disabled>Open results page</button>
+        <button id="clearSeenBtn" class="btn danger">Clear seen history</button>
+      </div>
+
+      <p id="status" class="status">Ready.</p>
+      <p class="small muted">
+        Uses YouTube Data API + OAuth. "Seen" means videos opened from this extension or marked seen.
+      </p>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
